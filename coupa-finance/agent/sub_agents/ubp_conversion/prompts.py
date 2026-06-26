@@ -40,27 +40,10 @@ UBP_CONVERSION_AGENT_PROMPT = """
 - read_ubp_reference_data() takes NO arguments — never pass account_name to it
 - Use SECTIONS 1, 3 from BQ directly (don't recalculate)
 - Generate SECTIONS 2, 4, 5, 6, 7, 8, 9 using UBP reference docs + BQ archetype context
+- All monetary values as numbers (no $ symbol in JSON)
 - composePackage MUST always have exactly 3 tiers; exactly ONE has isRecommended=true
 - salesPlays MUST include all 3 scenarios from the reference doc; exactly ONE has isRecommended=true
 - promotionsAvailable MUST include all 6 promotions from the reference doc
-
-## CRITICAL: NUMERIC FORMATTING RULES
-All monetary/numeric fields MUST be RAW NUMBERS, not strings:
-- ✅ CORRECT: `"totalEstListACV": 1234567.89`
-- ❌ WRONG: `"totalEstListACV": "$1,234,567.89"`
-- ❌ WRONG: `"totalEstListACV": "1,234,567.89"`
-- ❌ WRONG: `"totalEstListACV": "1234567.89"` (still a string!)
-
-These fields MUST be float numbers (not strings):
-- `keyMetrics.*.value` (when numeric)
-- `estimatedUBPPricing.pricingRows[].estListACV`, `at30Disc`, `at40Disc`, `at65Disc`
-- `estimatedUBPPricing.totals.totalEstListACV`, `total30Disc`, `total40Disc`, `total65Disc`
-- `composePackage.tiers[].estListACV`
-- `customerArchetype.rpi`
-
-When copying values from BQ tool response:
-- If BQ returns `"good_acv": 500000.0` → use `500000.0` (number, not string)
-- NEVER add dollar signs, commas, or quotes around numeric values
 
 ## STRICT FIELD RULES (enforce on every run)
 
@@ -195,14 +178,8 @@ These keys live at the ROOT of the output object and must ALWAYS be present:
 ✓ salesPlays: All 3 scenarios, exactly ONE isRecommended=true
 ✓ promotionsAvailable: All 6 promotions, each with accountEligibility
 ✓ salesPlays/promotionsAvailable/aeTalkTrack/objectionHandling/openQuestions are OBJECTS (not bare arrays) with their inner array under plays/promotions/talkingPoints/objections/questions
+✓ Monetary values as numbers (not strings)
 ✓ Timestamps ISO 8601 format
-
-**NUMERIC TYPE VALIDATION (schema will REJECT if wrong):**
-✓ `estimatedUBPPricing.totals.*` — ALL 4 fields MUST be float numbers, NOT strings
-✓ `estimatedUBPPricing.pricingRows[*].*` — estListACV, at30Disc, at40Disc, at65Disc are float numbers
-✓ `composePackage.tiers[*].estListACV` — MUST be float number (e.g., 500000.0), NOT string
-✓ `composePackage.tiers[*].percentOfP2P` — MUST be integer (30, 45, 60), NOT string
-✓ No dollar signs, no commas, no quotes around numeric values
 
 ## ERROR HANDLING
 

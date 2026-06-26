@@ -60,7 +60,8 @@ try:
         extra_packages=[
             "./orchestrator",
             "./sub_agents",
-            "./tools"
+            "./tools",
+            "./pro-dev-aicoe-harvest-001b3c400d70.json"
         ],
         display_name="Coupa Finance Harvest new agent",
         env_vars=env_vars,

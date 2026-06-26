@@ -1,12 +1,12 @@
 """UBP reference data reader.
 
 Reads Coupa UBP/Compose reference PDFs from a fixed GCS folder:
-  gs://{GCS_BUCKET_NAME}/qbr_data/ubp_data/
+  gs://{UBP_GCS_BUCKET}/ubp_data/
 
 Cache strategy (GCS-based, timestamp-driven):
   Cache lives entirely in GCS under:
-    qbr_data/ubp_data/.cache/{sanitized_name}.txt   ← extracted text
-    qbr_data/ubp_data/.cache/{sanitized_name}.meta  ← GCS blob `updated` timestamp
+    ubp_data/.cache/{sanitized_name}.txt   ← extracted text
+    ubp_data/.cache/{sanitized_name}.meta  ← GCS blob `updated` timestamp
 
   On every read, each source blob's `updated` timestamp is compared to its .meta:
     • Match          → download .txt from GCS cache (no Vision/PDF extraction)
@@ -56,9 +56,12 @@ try:
 except ImportError:
     VERTEXAI_AVAILABLE = False
 
-# ── Constants ─────────────────────────────────────────────────────────────────
-GCS_UBP_PREFIX = os.environ.get("GCS_UBP_PREFIX")
-GCS_CACHE_PREFIX = os.environ.get("GCS_CACHE_PREFIX")
+# ── Constants ────────────────────────────────────────────────────
+# UBP reference data lives in its OWN bucket/folder, separate from the shared
+# GCS_BUCKET_NAME the account file readers use. Override via UBP_GCS_BUCKET.
+UBP_GCS_BUCKET = os.environ.get("UBP_GCS_BUCKET", "coupa-harvest-finance-v2-new")
+GCS_UBP_PREFIX = "ubp_data/"
+GCS_CACHE_PREFIX = "ubp_data/.cache/"
 MAX_WORKERS = int(os.environ.get("MAX_WORKERS", 4))
 MIN_TEXT_THRESHOLD = int(os.environ.get("MIN_TEXT_THRESHOLD", 500))
 MAX_VISION_PAGES = int(os.environ.get("MAX_VISION_PAGES", 15))
@@ -78,7 +81,7 @@ def _get_gcs_client():
     agent_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     sa_path = os.environ.get(
         "GCS_SERVICE_ACCOUNT_FILE",
-        os.path.join(agent_dir, "us-gcp-ame-con-3d2-npd-1-386ef9f232af.json"),
+        os.path.join(agent_dir, "pro-dev-aicoe-harvest-001b3c400d70.json"),
     )
     if os.path.exists(sa_path):
         creds = service_account.Credentials.from_service_account_file(
@@ -86,7 +89,7 @@ def _get_gcs_client():
             scopes=["https://www.googleapis.com/auth/cloud-platform"],
         )
         return storage.Client(
-            project=os.environ.get("GCP_PROJECT_ID"),
+            project=os.environ.get("GOOGLE_CLOUD_PROJECT"),
             credentials=creds,
         )
     return storage.Client()
@@ -157,8 +160,8 @@ def _write_gcs_cache(bucket, filename: str, content: str, gcs_updated: str) -> N
 
 def _ensure_vertexai():
     try:
-        project = os.environ.get("GCP_PROJECT_ID")
-        location = os.environ.get("GCP_REGION")
+        project = os.environ.get("GOOGLE_CLOUD_PROJECT", "")
+        location = os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1")
         if project:
             vertexai.init(project=project, location=location)
     except Exception:
@@ -239,13 +242,13 @@ def _read_file(filepath: str) -> str:
 # ── Main public tool ──────────────────────────────────────────────────────────
 
 def read_ubp_reference_data() -> str:
-    """Read Coupa UBP/Compose reference materials from GCS (qbr_data/ubp_data/).
+    """Read Coupa UBP/Compose reference materials from GCS (ubp_data/).
 
     These are the shared Coupa methodology documents (pricing strategy, FastTrack
     program overview, sales enablement) used to generate UBP conversion analyses.
 
     Cache strategy: GCS-based, timestamp-driven — no local files written.
-      Cache lives in GCS at: qbr_data/ubp_data/.cache/
+      Cache lives in GCS at: ubp_data/.cache/
       • Each file gets a .txt (extracted text) and .meta (GCS updated timestamp).
       • On every call, the source blob's `updated` timestamp is compared to .meta.
       • New file        → no .meta → extract and cache in GCS.
@@ -258,7 +261,7 @@ def read_ubp_reference_data() -> str:
     if not GCS_AVAILABLE:
         return "ERROR: google-cloud-storage is not installed. Cannot read UBP reference data."
 
-    bucket_name = os.environ.get("GCS_BUCKET_NAME")
+    bucket_name = UBP_GCS_BUCKET
 
     try:
         client = _get_gcs_client()

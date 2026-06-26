@@ -5,25 +5,35 @@ API endpoint to interact with the deployed orchestrator agent.
 Returns JSON output from sub-agents (executive_summary, action_plan, whitespace_and_risks).
 """
 
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load .env from parent directory (project root) BEFORE other imports
+# that read env vars at module load time (e.g., agent_metrics)
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime
 import os
 import json
 import asyncio
+import io
+import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import vertexai
 from vertexai import agent_engines
-from dotenv import load_dotenv
 import google.auth
 
 from google.cloud import bigquery
-from google.api_core.exceptions import GoogleAPIError
 
-load_dotenv()
+# Optional, fully-removable per-run metrics logging (gated by METRICS_LOGGING).
+from agent_metrics import log_agent_run, extract_turn_usage
 
 # ============================================
 # Configuration
@@ -32,9 +42,23 @@ load_dotenv()
 GOOGLE_CLOUD_PROJECT = os.getenv("GCP_PROJECT_ID")
 GOOGLE_CLOUD_LOCATION = os.getenv("GCP_REGION")
 DATASET_ID = os.getenv("DATASET_ID_COUPA_FINANCE")
-
 # UPDATE THIS with your deployed agent's resource name from deploy.py output
-AGENT_ENGINE_URL = os.getenv("AGENT_ENGINE_URL")
+# AGENT_ENGINE_URL = os.getenv(
+#     "AGENT_ENGINE_URL",
+#     "projects/929247072967/locations/us-central1/reasoningEngines/4247675651621912576"
+# )
+
+
+# Previous engine (v2) — kept for reference / quick rollback:
+# AGENT_ENGINE_URL = os.getenv(
+#     "AGENT_ENGINE_URL",
+#     "projects/929247072967/locations/us-central1/reasoningEngines/5199324955694596096"
+# )
+
+# NEW engine (v3) created via deploy.py agent_engines.create()
+AGENT_ENGINE_URL = os.getenv(
+    "AGENT_ENGINE_URL"
+)
 
 # Initialize Vertex AI
 credentials, _ = google.auth.default()
@@ -50,15 +74,15 @@ remote_agent = agent_engines.get(AGENT_ENGINE_URL)
 # Thread pool for running sync SDK methods
 executor = ThreadPoolExecutor(max_workers=4)
 
-# Reusable BigQuery client (singleton)
-_bq_client = None
-
-def get_bq_client():
-    """Get or create a reusable BigQuery client"""
-    global _bq_client
-    if _bq_client is None:
-        _bq_client = bigquery.Client(project=GOOGLE_CLOUD_PROJECT)
-    return _bq_client
+# Number of attempts for a /query call. The ubp_conversion_agent (and other
+# structured-output sub-agents) is non-deterministic: most runs end with a
+# plain-text answer part, but occasionally the model takes a different
+# reasoning path whose final turn yields no capturable answer text (a
+# thought-only part or a finish_reason cutoff), producing an empty response.
+# This is NOT a cold-cache/Vision timing issue — the GCS cache hit path does no
+# extraction. Retrying with a fresh session reliably recovers (observed:
+# attempt 1 empty -> attempt 2 returns full JSON).
+MAX_QUERY_ATTEMPTS = int(os.getenv("MAX_QUERY_ATTEMPTS", "3"))
 
 # ============================================
 # FastAPI App
@@ -67,7 +91,9 @@ def get_bq_client():
 app = FastAPI(
     title="Orchestrator Agent API",
     description="API to interact with the Coupa Finance Orchestrator Agent",
-    docs_url="/docs"
+    docs_url="/app/docs",
+    openapi_url="/app/openapi.json",
+    redoc_url=None,
 )
 
 app.add_middleware(
@@ -78,6 +104,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+ 
+
+ 
 # ============================================
 # Request/Response Models
 # ============================================
@@ -138,76 +167,120 @@ def extract_json_from_response(text: str) -> dict | str:
     return text
 
 
-def call_agent_sync(user_id: str, session_id: str, message: str) -> str:
+def call_agent_sync(
+    user_id: str,
+    session_id: str,
+    message: str,
+    turns_out: Optional[list] = None,
+) -> str:
     """
     Call agent using stream_query and collect all responses.
     Runs in thread pool to handle streaming properly.
+
+    Captures the last non-empty NON-THOUGHT text part produced by the agent
+    (thought/reasoning parts are logged but never returned as the answer).
+
+    Emits a per-event diagnostic line (author, part kinds, finish_reason,
+    errors) plus a per-call summary so an empty response can be explained from
+    the server logs rather than guessed at. An empty result with MORE events
+    than a successful run indicates the model took a different reasoning path
+    whose final turn produced no answer text (e.g. a thought-only part or a
+    finish_reason cutoff), not a truncated/timed-out stream.
     """
     response_text = ""
-    all_texts = []
+    event_count = 0
+    last_author = None
+    start = time.monotonic()
+    last_event_at = start
     try:
         for event in remote_agent.stream_query(
             user_id=user_id,
             session_id=session_id,
             message=message,
         ):
-            print(f"[DEBUG] Event type: {type(event)}")
-            print(f"[DEBUG] Event: {event}")
-            
-            # Handle different event formats
-            if isinstance(event, dict):
-                # Try nested content.parts structure
-                content = event.get("content", {})
-                if isinstance(content, dict):
-                    parts = content.get("parts", [])
-                    for part in parts:
-                        if isinstance(part, dict) and "text" in part:
-                            text = part.get("text", "").strip()
-                            if text:
-                                all_texts.append(text)
-                
-                # Try direct text field
-                if "text" in event:
-                    text = event.get("text", "").strip()
-                    if text:
-                        all_texts.append(text)
-                
-                # Try response field (some agents use this)
-                if "response" in event:
-                    text = str(event.get("response", "")).strip()
-                    if text:
-                        all_texts.append(text)
-            
-            # Handle string events directly
-            elif isinstance(event, str) and event.strip():
-                all_texts.append(event.strip())
-            
-            # Handle objects with text attribute
-            elif hasattr(event, 'text'):
-                text = str(event.text).strip()
-                if text:
-                    all_texts.append(text)
-            elif hasattr(event, 'content'):
-                content = event.content
-                if hasattr(content, 'parts'):
-                    for part in content.parts:
-                        if hasattr(part, 'text') and part.text:
-                            all_texts.append(part.text.strip())
-                elif isinstance(content, str) and content.strip():
-                    all_texts.append(content.strip())
-                    
-        print(f"[DEBUG] All collected texts: {all_texts}")
-        
-        # Use the last non-empty text (typically the final response)
-        if all_texts:
-            response_text = all_texts[-1]
-            
+            if not isinstance(event, dict):
+                continue
+
+            now = time.monotonic()
+            since_prev = now - last_event_at
+            since_start = now - start
+            last_event_at = now
+
+            event_count += 1
+            author = event.get("author")
+            last_author = author or last_author
+
+            part_kinds = []
+            content = event.get("content", {})
+            if isinstance(content, dict):
+                for part in content.get("parts", []):
+                    if not isinstance(part, dict):
+                        continue
+                    is_thought = part.get("thought") is True
+                    has_text = bool(part.get("text"))
+                    if has_text:
+                        if is_thought:
+                            part_kinds.append("thought_text")
+                        else:
+                            part_kinds.append("text")
+                            # Only real answer text becomes the response.
+                            response_text = part["text"].strip()
+                    elif is_thought:
+                        part_kinds.append("thought")
+                    if "function_call" in part:
+                        fc = part.get("function_call") or {}
+                        name = fc.get("name") if isinstance(fc, dict) else fc
+                        part_kinds.append(f"function_call:{name}")
+                    if "function_response" in part:
+                        fr = part.get("function_response") or {}
+                        name = fr.get("name") if isinstance(fr, dict) else "?"
+                        part_kinds.append(f"function_response:{name}")
+
+            # ADK events may carry the stop reason / errors at the top level.
+            finish_reason = event.get("finish_reason")
+            error_code = event.get("error_code")
+            error_message = event.get("error_message")
+
+            detail = (
+                f"#{event_count} author={author} parts={part_kinds or ['<none>']} "
+                f"(+{since_prev:.1f}s, t={since_start:.1f}s)"
+            )
+            if finish_reason:
+                detail += f" finish_reason={finish_reason}"
+            if error_code or error_message:
+                detail += f" error={error_code}:{error_message}"
+            print(f"[DEBUG] event {detail}")
+
+            # Per-turn metrics (REMOVABLE): captured only when a sink list is
+            # passed in. We log ONLY turns that carry real token numbers and
+            # skip thought-only reasoning events (no useful numbers there).
+            if turns_out is not None:
+                usage = extract_turn_usage(event)
+                is_thought_only = bool(part_kinds) and all(
+                    k in ("thought", "thought_text") for k in part_kinds
+                )
+                if usage and not is_thought_only:
+                    turns_out.append(
+                        {
+                            "turn_index": event_count,
+                            "author": author,
+                            "input_tokens": usage.get("input_tokens", 0),
+                            "output_tokens": usage.get("output_tokens", 0),
+                            "turn_seconds": round(since_prev, 3),
+                        }
+                    )
     except Exception as e:
-        print(f"[ERROR] stream_query failed: {e}")
-        import traceback
-        traceback.print_exc()
+        elapsed = time.monotonic() - start
+        print(f"[ERROR] stream_query failed after {elapsed:.1f}s: {type(e).__name__}: {e}")
         raise
-    
+
+    total = time.monotonic() - start
+    tail_wait = time.monotonic() - last_event_at
+    print(
+        f"[INFO] stream summary: events={event_count}, last_author={last_author}, "
+        f"captured_chars={len(response_text)}, total={total:.1f}s, "
+        f"wait_after_last_event={tail_wait:.1f}s"
+    )
     return response_text
 
 
@@ -248,40 +321,86 @@ async def query_agent(request: PromptRequest):
     - "Need action plan for Progressive Dashboard"
     - "Show whitespace and risks for Tyson Foods"
     """
+    session_id = None
     try:
         print(f"[INFO] Received prompt: {request.prompt[:100]}...")
-        
-        # Create session if not provided
-        session_id = request.session_id
-        if not session_id:
-            print("[INFO] Creating new session...")
+
+        # Detect expected agent type (for response metadata only)
+        agent_type = detect_agent_type(request.prompt)
+        print(f"[INFO] Expected agent: {agent_type}")
+
+        loop = asyncio.get_running_loop()
+        response_text = ""
+        run_turns: list = []
+        run_total_time = 0.0
+
+        # Retry loop. Each attempt uses a FRESH session: these /query calls are
+        # one-shot report generations (not multi-turn chats), so a clean
+        # first-turn session gives the most reliable behavior. If an attempt
+        # comes back empty (the deployed agent occasionally ends a turn without
+        # emitting the final answer text), we delete that session and retry with
+        # a brand-new one, which reliably recovers.
+        for attempt in range(1, MAX_QUERY_ATTEMPTS + 1):
+            print(f"[INFO] Creating new session (attempt {attempt}/{MAX_QUERY_ATTEMPTS})...")
             session = remote_agent.create_session(user_id=request.user_id)
             session_id = session["id"]
             print(f"[INFO] Session created: {session_id}")
 
-        # Detect expected agent type
-        agent_type = detect_agent_type(request.prompt)
-        print(f"[INFO] Expected agent: {agent_type}")
+            print("[INFO] Calling orchestrator agent...")
+            attempt_turns: list = []
+            attempt_start = time.monotonic()
+            response_text = await loop.run_in_executor(
+                executor,
+                call_agent_sync,
+                request.user_id,
+                session_id,
+                request.prompt,
+                attempt_turns,
+            )
+            # Keep the latest attempt's metrics (success OR final failure).
+            run_turns = attempt_turns
+            run_total_time = time.monotonic() - attempt_start
 
-        # Call agent
-        print("[INFO] Calling orchestrator agent...")
-        loop = asyncio.get_event_loop()
-        response_text = await loop.run_in_executor(
-            executor,
-            call_agent_sync,
-            request.user_id,
-            session_id,
-            request.prompt
+            if response_text:
+                break
+
+            print(
+                f"[WARN] Empty response on attempt {attempt}/{MAX_QUERY_ATTEMPTS}. "
+                "Cleaning up session and retrying..." if attempt < MAX_QUERY_ATTEMPTS
+                else f"[WARN] Empty response on final attempt {attempt}/{MAX_QUERY_ATTEMPTS}."
+            )
+            # Clean up the failed session before the next attempt.
+            try:
+                remote_agent.delete_session(
+                    user_id=request.user_id, session_id=session_id
+                )
+            except Exception as cleanup_err:
+                print(f"[WARN] Failed to delete session {session_id}: {cleanup_err}")
+            session_id = None
+
+        # Log run metrics (REMOVABLE: no-op unless METRICS_LOGGING=1). Never raises.
+        log_agent_run(
+            session_id=session_id or "",
+            prompt=request.prompt,
+            approach="agent_engine_v2",
+            turns=run_turns,
+            total_time_seconds=run_total_time,
+            success=bool(response_text),
         )
-        
+
         if not response_text:
-            raise HTTPException(status_code=500, detail="Agent returned empty response")
-        
+            raise HTTPException(
+                status_code=500,
+                detail=(
+                    f"Agent returned empty response after {MAX_QUERY_ATTEMPTS} attempts"
+                ),
+            )
+
         # Extract JSON from response
         output = extract_json_from_response(response_text)
-        
+
         print(f"[INFO] Response received, JSON extracted: {isinstance(output, dict)}")
-        
+
         return AgentResponse(
             output=output,
             session_id=session_id,
@@ -296,45 +415,100 @@ async def query_agent(request: PromptRequest):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        # Clean up the one-shot session so sessions don't accumulate and so the
+        # session can never be reused for a (broken) second turn.
+        if session_id:
+            try:
+                remote_agent.delete_session(
+                    user_id=request.user_id, session_id=session_id
+                )
+            except Exception as cleanup_err:
+                print(f"[WARN] Failed to delete session {session_id}: {cleanup_err}")
 
-@app.get("/clients")
-async def list_clients() -> list:
-    """List all available clients from BigQuery"""
+@app.post("/generate-ppt/{account_name}")
+async def generate_ppt(account_name: str, user_id: Optional[str] = "default-user"):
+    """
+    Triggers PPT generation for the given account and streams the .pptx file
+    back to the caller so the browser can download it directly.
+
+    Flow:
+      1. Create a new agent session.
+      2. Ask the orchestrator to generate the QBR PowerPoint.
+      3. Parse the GCS URI from the agent's SUCCESS response.
+      4. Download the .pptx from GCS and stream it to the browser.
+    """
+    session_id = None
     try:
-        if not GOOGLE_CLOUD_PROJECT or not DATASET_ID:
+        session = remote_agent.create_session(user_id=user_id)
+        session_id = session["id"]
+
+        prompt = (
+            f"Generate the QBR PowerPoint presentation for {account_name}. "
+            "Collect all required data first, then call generate_qbr_ppt with the complete payload."
+        )
+
+        loop = asyncio.get_running_loop()
+        response_text = await loop.run_in_executor(
+            executor, call_agent_sync, user_id, session_id, prompt
+        )
+
+        if not response_text:
+            raise HTTPException(status_code=500, detail="Agent returned an empty response.")
+
+        # Pull the GCS URI out of the agent response: gs://bucket/ppt_outputs/file.pptx
+        gcs_match = re.search(r"gs://[^\s]+\.pptx", response_text)
+        if not gcs_match:
             raise HTTPException(
                 status_code=500,
-                detail="Missing GCP_PROJECT_ID or DATASET_ID_COUPA_FINANCE environment variables"
+                detail=f"PPT generation failed or GCS path not found in response: {response_text}",
             )
-        
-        client = get_bq_client()
-        query = f"""
-            SELECT DISTINCT SF_ACCT_NAME AS account_name, SF_ACCT_ID
-            FROM `{GOOGLE_CLOUD_PROJECT}.{DATASET_ID}.header_data`
-            ORDER BY SF_ACCT_NAME
-        """
-        
-        # Add timeout to prevent hanging
-        job_config = bigquery.QueryJobConfig(
-            maximum_bytes_billed=10 * 1024 * 1024 * 1024  # 10GB limit
+
+        gcs_uri = gcs_match.group(0)  # e.g. gs://coupa-dashboard-outputs/ppt_outputs/foo.pptx
+        path_without_scheme = gcs_uri[5:]
+        bucket_name, blob_path = path_without_scheme.split("/", 1)
+        filename = blob_path.split("/")[-1]
+
+        from google.cloud import storage as gcs_storage
+        gcs_client = gcs_storage.Client()
+        blob = gcs_client.bucket(bucket_name).blob(blob_path)
+        buffer = io.BytesIO()
+        blob.download_to_file(buffer)
+        buffer.seek(0)
+
+        return StreamingResponse(
+            buffer,
+            media_type=(
+                "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            ),
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
         )
-        
-        query_job = client.query(query, job_config=job_config, timeout=30)
-        results = query_job.result(timeout=60)
-        
-        return [dict(row) for row in results]
-    
-    except GoogleAPIError as e:
-        print(f"[ERROR] BigQuery error in /clients: {e}")
-        raise HTTPException(status_code=503, detail=f"Database temporarily unavailable: {str(e)}")
-    except TimeoutError:
-        print("[ERROR] BigQuery timeout in /clients")
-        raise HTTPException(status_code=504, detail="Database query timed out")
+
     except HTTPException:
         raise
     except Exception as e:
-        print(f"[ERROR] Unexpected error in /clients: {type(e).__name__}: {e}")
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        if session_id:
+            try:
+                remote_agent.delete_session(user_id=user_id, session_id=session_id)
+            except Exception as cleanup_err:
+                print(f"[WARN] Failed to delete session {session_id}: {cleanup_err}")
+
+
+@app.get("/clients")
+async def list_client()->list:
+    
+    client=bigquery.Client(project=GOOGLE_CLOUD_PROJECT)
+    query=f"""
+           SELECT DISTINCT SF_ACCT_NAME AS account_name, SF_ACCT_ID
+            FROM `{GOOGLE_CLOUD_PROJECT}.{DATASET_ID}.header_data`
+            ORDER BY SF_ACCT_NAME """
+    client_list=client.query(query).result()
+    return [dict(row) for row in client_list]
+    # for row in client_list:
         
 
 
@@ -444,6 +618,7 @@ async def root():
         "version": "1.5.0",
         "endpoints": {
             "POST /query": "Send any prompt to the orchestrator",
+                        "POST /generate-ppt/{account}": "Generate QBR PPT and download as .pptx file",
             "POST /executive-summary/{account}": "Get executive summary",
             "POST /action-plan/{account}": "Get action plan",
             "POST /whitespace-risks/{account}": "Get whitespace and risks",
@@ -469,7 +644,7 @@ if __name__ == "__main__":
     print("Orchestrator Agent API")
     print(f"{'='*60}")
     print(f"Agent: {AGENT_ENGINE_URL}")
-    print(f"Docs:  http://localhost:8080/docs")
+    print(f"Docs:  http://localhost:8080/app/docs")
     print(f"{'='*60}\n")
     
     # Disable reload on Windows to avoid multiprocessing issues
