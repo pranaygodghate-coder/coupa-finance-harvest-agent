@@ -1,0 +1,15 @@
+google-adk==1.25.0
+python-dotenv
+python-docx
+python-pptx
+PyPDF2
+openpyxl
+google-cloud-aiplatform
+google-cloud-storage
+cloudpickle
+pymupdf
+pydantic
+google-cloud-bigquery 
+pandas 
+openpyxl 
+pyarrow

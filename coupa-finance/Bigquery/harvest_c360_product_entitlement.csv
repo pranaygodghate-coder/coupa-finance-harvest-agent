@@ -1,0 +1,136 @@
+"SF_ACCT_ID","SF_ACCT_NAME","D_CORE_VS_POWER_APPS","PRODUCT_GROUP","PRODUCT_NAME","D_ALERT_STATUS_P2P","D_ALERT_STATUS_CONSOLIDATED_EXPENSE"
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Spend Analysis,CATEGORY_PLANNER,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,P2P,INVENTORY,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,OBN,OBN,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Spend Analysis,AIC,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Supply Chain Collaboration,PO_COLLABORATION,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Services Maestro,SERVICES_MAESTRO,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Spend Analysis,CATEGORY_PLANNER,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,P2P,COUPA_NAVI_AI_AGENT,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Invoicing,INVOICESMASH,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Sourcing,SOURCING,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",Core Products,Expense,QUANTITY_EXPENSE,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Treasury,TREASURY,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,Core Products,Spend Analysis,ANALYTICS_ADJ,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Contract Management,CLM_ADJ,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Spend Analysis,SPEND_GUARD,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,P2P,INVENTORY,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,Core Products,Expense,QUANTITY_EXPENSE,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Sourcing,CSO,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Coupa Pay,PAY - PAYMENTS,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Services Procurement,CCW,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Coupa Pay,PAY - EARLY PAYMENT DISCOUNTS,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Spend Analysis,AIC,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Contract Management,CLMA,"Owned, Not Yet Enabled",Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",Core Products,Spend Analysis,ANALYTICS_ADJ,Owned & Enabled,Owned & Enabled
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Supply Chain Collaboration,PO_COLLABORATION,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Supplier Management,RPM_ADJ,Owned & Enabled,Owned & Enabled
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Coupa Pay,COUPA_PAY,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,Core Products,Expense,QUANTITY_EXPENSE,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Invoicing,INVOICESMASH,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Sourcing,SOURCING,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Supply Chain Collaboration,FORECAST_COLLABORATION,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Services Maestro,SERVICES_MAESTRO,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Spend Analysis,SPEND_GUARD,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Coupa Pay,COUPA_PAY,Owned & Enabled,Owned & Enabled
+"0016000000ObVllAAF",Tyson Foods,Core Products,P2P,OMA_ADJUST_PURCHASE,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Coupa Pay,PAY - PAYMENTS,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Coupa Pay,PAY - PAYMENTS,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Services Procurement,CCW,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Spend Analysis,CATEGORY_PLANNER,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Contract Management,CLMA,"Owned, Not Yet Enabled",Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Coupa Pay,PAY - EARLY PAYMENT DISCOUNTS,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,P2P,INTAKE,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Sourcing,SOURCING,Owned & Enabled,Owned & Enabled
+"0016000000MgHhjAAF",Baxter International Inc.,Core Products,P2P,OMA_ADJUST_PURCHASE,Owned & Enabled,Entitlement Alert
+"0016000000ObVllAAF",Tyson Foods,PowerApps,P2P,COUPA_NAVI_AI_AGENT,"Owned, Not Yet Enabled",Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Supplier Management,RPM_ADJ,Owned & Enabled,Owned & Enabled
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,P2P,INTAKE,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Coupa Pay,PAY - EARLY PAYMENT DISCOUNTS,"Owned, Not Yet Enabled",Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Coupa Pay,PAY - VIRTUAL CARDS,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,P2P,INTAKE,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,Core Products,Spend Analysis,ANALYTICS_ADJ,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Services Procurement,CCW,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Coupa Pay,COUPA_PAY,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Spend Analysis,AIC,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Contract Management,CLM_ADJ,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,OBN,OBN,Owned & Enabled,Owned & Enabled
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Coupa Pay,PAY - PAYMENTS,Owned & Enabled,Owned & Enabled
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Supply Chain Collaboration,FORECAST_COLLABORATION,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Invoicing,COMPLIANT_INVOICING,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",Core Products,P2P,OMA_ADJUST_PURCHASE,Owned & Enabled,Owned & Enabled
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Invoicing,COMPLIANT_INVOICING,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,Core Products,P2P,OMA_ADJUST_PURCHASE,Owned & Enabled,Owned & Enabled
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Supply Chain Collaboration,PO_COLLABORATION,"Owned, Not Yet Enabled",Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Contract Management,CLMA,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Invoicing,COMPLIANT_INVOICING,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,OBN,OBN,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Sourcing,CSO,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,P2P,INVENTORY,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,P2P,INTAKE,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Coupa Pay,COUPA_PAY,"Owned, Not Yet Enabled",Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Sourcing,CSO,Owned & Enabled,Owned & Enabled
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Sourcing,CSO,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Services Maestro,SERVICES_MAESTRO,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Spend Analysis,CATEGORY_PLANNER,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Services Procurement,CCW,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Contract Management,CLM_ADJ,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Contract Management,CLM_ADJ,Owned & Enabled,Owned & Enabled
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",Core Products,P2P,OMA_ADJUST_PURCHASE,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,P2P,INVENTORY,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Supply Chain Collaboration,PO_COLLABORATION,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Contract Management,CLMA,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Supply Chain Collaboration,FORECAST_COLLABORATION,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Coupa Pay,PAY - PAYMENTS,"Owned, Not Yet Enabled",Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",Core Products,Expense,QUANTITY_EXPENSE,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Spend Analysis,AIC,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Contract Management,CLM_ADJ,"Owned, Not Yet Enabled",Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Sourcing,SOURCING,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Coupa Pay,COUPA_PAY,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,P2P,INTAKE,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Spend Analysis,AIC,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,OBN,OBN,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,P2P,COUPA_NAVI_AI_AGENT,Owned & Enabled,Owned & Enabled
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Sourcing,CSO,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",Core Products,Spend Analysis,ANALYTICS_ADJ,Owned & Enabled,Owned & Enabled
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Services Procurement,CCW,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Supply Chain Collaboration,FORECAST_COLLABORATION,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Supplier Management,RPMA,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Coupa Pay,PAY - EARLY PAYMENT DISCOUNTS,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Invoicing,INVOICESMASH,Owned & Enabled,Owned & Enabled
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Spend Analysis,SPEND_GUARD,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Services Maestro,SERVICES_MAESTRO,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Spend Analysis,CATEGORY_PLANNER,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,P2P,INVENTORY,Product Not Owned,Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Coupa Pay,PAY - VIRTUAL CARDS,Owned & Enabled,Owned & Enabled
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Services Maestro,SERVICES_MAESTRO,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,Core Products,Spend Analysis,ANALYTICS_ADJ,Owned & Enabled,Owned & Enabled
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Treasury,TREASURY,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Sourcing,SOURCING,Owned & Enabled,Owned & Enabled
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Coupa Pay,PAY - VIRTUAL CARDS,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Supply Chain Collaboration,FORECAST_COLLABORATION,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Spend Analysis,SPEND_GUARD,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Supplier Management,RPM_ADJ,Owned & Enabled,Owned & Enabled
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Invoicing,COMPLIANT_INVOICING,Owned & Enabled,Owned & Enabled
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Invoicing,INVOICESMASH,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Coupa Pay,PAY - VIRTUAL CARDS,"Owned, Not Yet Enabled",Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Supplier Management,RPM_ADJ,Owned & Enabled,Owned & Enabled
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Supplier Management,RPMA,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Coupa Pay,PAY - EARLY PAYMENT DISCOUNTS,"Owned, Not Yet Enabled",Product Not Owned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Supplier Management,RPM_ADJ,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Contract Management,CLMA,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Supplier Management,RPMA,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Treasury,TREASURY,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,OBN,OBN,Owned & Enabled,Owned & Enabled
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Spend Analysis,SPEND_GUARD,Owned & Enabled,Owned & Enabled
+"0016000000QhQ59AAF",Casey's General Stores Inc.,PowerApps,Treasury,TREASURY,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Supplier Management,RPMA,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,Treasury,TREASURY,Owned & Enabled,Owned & Enabled
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,Invoicing,INVOICESMASH,Product Not Owned,Product Not Owned
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Supplier Management,RPMA,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Invoicing,COMPLIANT_INVOICING,Owned & Enabled,Owned & Enabled
+"0016000000MgHkqAAF","Progressive Corporation, The",PowerApps,Coupa Pay,PAY - VIRTUAL CARDS,Product Not Owned,Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,PowerApps,Supply Chain Collaboration,PO_COLLABORATION,Product Not Owned,Product Not Owned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",PowerApps,P2P,COUPA_NAVI_AI_AGENT,"Owned, Not Yet Enabled",Product Not Owned
+"0016000000ObVllAAF",Tyson Foods,Core Products,Expense,QUANTITY_EXPENSE,Product Not Owned,Product Not Owned
+"0016000000MgHhjAAF",Baxter International Inc.,PowerApps,P2P,COUPA_NAVI_AI_AGENT,"Owned, Not Yet Enabled",Product Not Owned

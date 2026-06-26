@@ -1,0 +1,17 @@
+google-adk==1.25.0
+python-dotenv
+google-cloud-bigquery
+python-docx
+python-pptx
+PyPDF2
+openpyxl
+google-cloud-aiplatform
+google-api-python-client
+google-auth
+google-auth-oauthlib
+cloudpickle
+pymupdf
+pydantic
+ipykernel
+fastapi>=0.100.0
+uvicorn>=0.23.0

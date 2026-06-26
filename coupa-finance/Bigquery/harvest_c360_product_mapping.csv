@@ -1,0 +1,103 @@
+"SF_ACCT_ID","SF_ACCT_NAME","SUBSCRIPTION_START_DATE","SUBSCRIPTION_END_DATE","PRODUCT_GROUP","PRODUCT_NAME","QUANTITY","PRODUCT_HEAT_LEVEL"
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Support,Support Account Manager,1.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,Spend Analysis,Advanced Analytics,1.0,Concerned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Coupa Pay,Pay - Payments,184000.0,Concerned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Support,Support Account Manager,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Sourcing,Sourcing,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Treasury,Treasury Sandbox,1.0,At Risk
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,P2P,P2P (Procurement + Invoicing),13000.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Coupa Pay,Pay - Payments,50000.0,At Risk
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,OBN,Open Business Network,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-10-01,2028-01-30,Support,Premium Support,1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,CLMA,Contract Lifecycle Management Advanced,1848.0,Concerned
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Supply Chain,Supply Chain Modeler COE,5.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Supply Chain,Supply Chain Prescriptions,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-10-01,2028-01-30,Support,Support Account Manager,1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Sourcing,Sourcing,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,InvoiceSmash,InvoiceSmash,1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Spend Analysis,Advanced Analytics,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-05-01,2028-01-30,Support,Support Account Manager,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-06-02,2028-01-30,Support,Support Account Manager,1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Support,Premium Support,1.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Coupa Pay,Pay - Early Payment Discounts,1.0,Concerned
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,RPMA,Risk and Performance Management Advanced,28100.0,Concerned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,P2P,P2P (Procurement + Invoicing),3500.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,P2P,P2P (Procurement + Invoicing),7500.0,Concerned
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,InvoiceSmash,InvoiceSmash,1.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,AI,Next Gen AI,380000.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Storefront,Storefront,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Platform,Platform Plus,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2026-01-02,2028-01-30,CLMA,Contract Lifecycle Management Advanced,250.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2025-08-31,2026-07-30,Support,Support Account Manager,1.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Spend Analysis,Advanced Analytics,1.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Sourcing,Sourcing,1.0,Concerned
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Spend Guard,Spend Guard,1.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,CLMA,Contract Lifecycle Management Advanced,63000.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,AI,Next Gen AI Credit Selection,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Platform,Sandbox,2.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Support,Premium Support,1.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,Platform,Sandbox,4.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Platform,Sandbox,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Coupa Pay,Pay - Early Payment Discounts,1.0,At Risk
+"0016000000MgHhjAAF",Baxter International Inc.,2026-01-02,2028-01-30,Support,Premium Support,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Platform,Sandbox,2.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,CSO,Sourcing Optimization,10.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-10-01,2028-01-30,RPM,Risk and Performance Management,25000.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,P2P,P2P (Procurement + Invoicing),5000.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Coupa Pay,Pay - Virtual Cards,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-06-02,2028-01-30,Sourcing,Sourcing,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-10-01,2028-01-30,Supply Chain Collaboration,PO Collaboration,1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,CSO,Sourcing Optimization,30.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-06-02,2028-01-30,Support,Premium Support,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2026-01-02,2028-01-30,Support,Customer Adoption Manager (Add-On),1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Treasury,Treasury Foundation,100.0,At Risk
+"0016000000MgHhjAAF",Baxter International Inc.,2025-05-01,2028-01-30,Support,Customer Adoption Manager (Add-On),1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2026-01-02,2028-01-30,Support,Support Account Manager,1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,RPM,Supplier Information Management (SIM),1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-12-12,2026-07-30,CSO,Sourcing Optimization,10.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,CLM,Contract Lifecycle Management,5000.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Treasury,SWIFT Services,1.0,At Risk
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Services Maestro,Services Procurement,1.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Support,Premium Support,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Coupa Pay,Pay - Early Payment Discounts,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Treasury,Trade & Risk,1.0,At Risk
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,P2P,P2P (Procurement + Invoicing),63000.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Platform,Platform Plus,1.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Support,Support Account Manager,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2025-08-31,2026-07-30,Platform,Sandbox,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Treasury,Payments (Treasury + ERP),2000.0,At Risk
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Managed Services,Release: Base Value Realization Service,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-12-12,2026-07-30,Support,Support Account Manager,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Platform,Platform Plus,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,P2P,P2P (Procurement + Invoicing),1500.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,Support,Customer Adoption Mgmt (CAM): Value Realization Service,1.0,Concerned
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Support,Support Account Manager,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Spend Analysis,Advanced Analytics,1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Supply Chain,Analytics Viewer,5.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-06-02,2028-01-30,Support,Customer Adoption Manager (Add-On),1.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Coupa Pay,Pay - Virtual Cards,1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Platform,Data Integration Package 6+ Connectors,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Coupa Pay,Pay - Virtual Cards,1.0,At Risk
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Support,Support Account Manager,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-05-01,2028-01-30,CSO,Sourcing Optimization,32.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Support,Premium Support,1.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Platform,Sandbox,1.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,Platform,Platform Standard,1.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,Support,Support Account Manager,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Spend Analysis,Advanced Analytics,1.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,OBN,Open Business Network,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-12-12,2026-07-30,Support,Premium Support,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-01-31,2028-01-30,Support,Customer Adoption Mgmt (CAM): Value Realization Service,1.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,Support,Premium Support,1.0,Successful
+"0016000000MgHhjAAF",Baxter International Inc.,2025-05-01,2028-01-30,Support,Premium Support,1.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,Sourcing,Sourcing,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,RPM,Risk and Performance Management,20000.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,InvoiceSmash,InvoiceSmash,1.0,Concerned
+"0016000000MgHhjAAF",Baxter International Inc.,2025-10-01,2028-01-30,Support,Customer Adoption Manager (Add-On),1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,Support,Premium Support,1.0,Successful
+"0016000000MgHkqAAF","Progressive Corporation, The",2025-07-31,2030-07-30,OBN,Open Business Network,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,Platform,Sandbox,1.0,Successful
+"0016000000ObVllAAF",Tyson Foods,2025-12-31,2027-12-30,OBN,Open Business Network,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2023-07-31,2026-07-30,OBN,Open Business Network,1.0,Successful
+"0014X00002JHTcFQAX","White Cap Supply Holdings, LLC",2025-08-31,2026-07-30,Support,Premium Support,1.0,Successful
+"0016000000QhQ59AAF",Casey's General Stores Inc.,2025-09-30,2028-09-29,Platform,Platform Plus,1.0,Successful

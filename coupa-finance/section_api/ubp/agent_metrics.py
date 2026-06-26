@@ -1,0 +1,116 @@
+"""
+Agent run metrics logging (REMOVABLE) — section_api copy
+========================================================
+Identical, self-contained BigQuery logger as
+coupa-finance/backend/agent_metrics.py, copied into the big_query service so the
+section_api flow can log approach="section_api" into the SAME removable table
+(coupa_qbr_data.agent_run_metrics) used by approach="agent_engine_v2".
+
+Removal: set METRICS_LOGGING=0 (or unset it), or delete the single
+log_agent_run(...) call site. The application keeps working unchanged. This
+module NEVER raises into the caller — any BigQuery/credential error is swallowed.
+
+Only adaptation vs the backend copy: the project id also falls back to the
+GOOGLE_PROJECT env var (which section_api uses).
+"""
+
+from __future__ import annotations
+
+import os
+import uuid
+from datetime import datetime, timezone
+from typing import Any, Iterable, Optional
+
+# ── Configuration (all overridable via env) ──────────────────────────────────
+_PROJECT = (
+    os.getenv("GCP_PROJECT_ID")
+    or os.getenv("GOOGLE_PROJECT")
+)
+_DATASET = os.getenv("METRICS_DATASET")
+_TABLE = os.getenv("METRICS_TABLE")
+_TABLE_ID = os.getenv("METRICS_TABLE_ID", f"{_PROJECT}.{_DATASET}.{_TABLE}")
+
+
+def metrics_enabled() -> bool:
+    """True only when METRICS_LOGGING=1. The single switch that turns it all off."""
+    return os.getenv("METRICS_LOGGING", "0") == "1"
+
+
+# Lazily-created BigQuery client so importing this module is free when disabled.
+_client = None
+
+
+def _get_client():
+    global _client
+    if _client is None:
+        from google.cloud import bigquery  # imported lazily / only when enabled
+
+        _client = bigquery.Client(project=_PROJECT)
+    return _client
+
+
+def log_agent_run(
+    *,
+    session_id: str,
+    prompt: str,
+    approach: str,
+    turns: Iterable[dict],
+    total_time_seconds: float,
+    success: bool,
+) -> None:
+    """
+    Insert one row (with nested per-turn records) into the metrics table.
+
+    No-op when METRICS_LOGGING != "1". Never raises — any failure is logged and
+    swallowed so the request path is unaffected.
+
+    `turns` is an iterable of dicts shaped like:
+        {turn_index, author, input_tokens, output_tokens, turn_seconds}
+    """
+    if not metrics_enabled():
+        return
+
+    try:
+        turn_rows = []
+        total_in = 0
+        total_out = 0
+        for t in turns:
+            in_tok = int(t.get("input_tokens") or 0)
+            out_tok = int(t.get("output_tokens") or 0)
+            total_in += in_tok
+            total_out += out_tok
+            turn_rows.append(
+                {
+                    "turn_index": int(t.get("turn_index") or 0),
+                    "author": t.get("author"),
+                    "input_tokens": in_tok,
+                    "output_tokens": out_tok,
+                    "turn_seconds": float(t.get("turn_seconds") or 0.0),
+                }
+            )
+
+        row: dict[str, Any] = {
+            "run_id": str(uuid.uuid4()),
+            "session_id": session_id or "",
+            "approach": approach,
+            "prompt": (prompt or "")[:1000],
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "num_turns": len(turn_rows),
+            "total_input_tokens": total_in,
+            "total_output_tokens": total_out,
+            "total_time_seconds": float(total_time_seconds or 0.0),
+            "success": bool(success),
+            "turns": turn_rows,
+        }
+
+        errors = _get_client().insert_rows_json(_TABLE_ID, [row])
+        if errors:
+            print(f"[WARN] agent_metrics insert returned errors: {errors}")
+        else:
+            print(
+                f"[INFO] agent_metrics logged run: approach={approach} "
+                f"turns={row['num_turns']} in_tok={total_in} out_tok={total_out} "
+                f"total={row['total_time_seconds']:.1f}s success={success}"
+            )
+    except Exception as exc:  # never break the caller
+        print(f"[WARN] agent_metrics logging skipped due to error: {type(exc).__name__}: {exc}")

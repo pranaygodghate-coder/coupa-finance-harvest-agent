@@ -1,0 +1,38 @@
+# Environment files
+.env
+**/.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+myEnv/
+venv/
+.venv/
+
+# ADK artifacts
+.adk/
+**/.adk/
+
+# Output and cache
+output/
+*.html
+.dashboard_cache/
+.extraction_cache/
+
+# Sensitive data
+Bigquery/*.csv
+agent/data/
+*.pptx
+*.xlsx
+*.pdf
+*.docx
+
+# Office temp files
+~$*
+
+# Credentials
+*.json
+!templates/*.json
+token.json
+*credentials*.json
